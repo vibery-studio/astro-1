@@ -1,0 +1,301 @@
+---
+
+---
+
+<section id="contact" class="contact-section">
+    <div class="contact-container">
+        <div class="contact-content fade-in">
+            <div class="contact-text">
+                <h2 class="contact-title">
+                    Ready to <span class="gradient-text"
+                        >Automate Your Success?</span
+                    >
+                </h2>
+                <p class="contact-description">
+                    Let's discuss how intelligent automation can transform your
+                    business. Book a free 30-minute strategy session to explore
+                    your opportunities.
+                </p>
+
+                <div class="contact-benefits">
+                    <div class="benefit">
+                        <svg
+                            width="24"
+                            height="24"
+                            viewBox="0 0 24 24"
+                            fill="none"
+                        >
+                            <path
+                                d="M20 6L9 17L4 12"
+                                stroke="currentColor"
+                                stroke-width="2"
+                                stroke-linecap="round"
+                                stroke-linejoin="round"></path>
+                        </svg>
+                        <span>Free workflow audit & ROI estimate</span>
+                    </div>
+                    <div class="benefit">
+                        <svg
+                            width="24"
+                            height="24"
+                            viewBox="0 0 24 24"
+                            fill="none"
+                        >
+                            <path
+                                d="M20 6L9 17L4 12"
+                                stroke="currentColor"
+                                stroke-width="2"
+                                stroke-linecap="round"
+                                stroke-linejoin="round"></path>
+                        </svg>
+                        <span>Custom automation roadmap</span>
+                    </div>
+                    <div class="benefit">
+                        <svg
+                            width="24"
+                            height="24"
+                            viewBox="0 0 24 24"
+                            fill="none"
+                        >
+                            <path
+                                d="M20 6L9 17L4 12"
+                                stroke="currentColor"
+                                stroke-width="2"
+                                stroke-linecap="round"
+                                stroke-linejoin="round"></path>
+                        </svg>
+                        <span>No obligation, just insights</span>
+                    </div>
+                </div>
+            </div>
+
+            <form class="contact-form">
+                <div class="form-group">
+                    <label for="name">Full Name</label>
+                    <input
+                        type="text"
+                        id="name"
+                        name="name"
+                        required
+                        placeholder="John Doe"
+                    />
+                </div>
+
+                <div class="form-group">
+                    <label for="email">Email Address</label>
+                    <input
+                        type="email"
+                        id="email"
+                        name="email"
+                        required
+                        placeholder="john@company.com"
+                    />
+                </div>
+
+                <div class="form-group">
+                    <label for="company">Company</label>
+                    <input
+                        type="text"
+                        id="company"
+                        name="company"
+                        placeholder="Your Company Inc."
+                    />
+                </div>
+
+                <div class="form-group">
+                    <label for="message">What would you like to automate?</label
+                    >
+                    <textarea
+                        id="message"
+                        name="message"
+                        rows="4"
+                        required
+                        placeholder="Tell me about your biggest workflow challenges..."
+                    ></textarea>
+                </div>
+
+                <button type="submit" class="submit-button">
+                    Schedule Free Consultation
+                    <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+                        <path
+                            d="M4 10h12m0 0l-4-4m4 4l-4 4"
+                            stroke="currentColor"
+                            stroke-width="2"
+                            stroke-linecap="round"></path>
+                    </svg>
+                </button>
+            </form>
+        </div>
+    </div>
+</section>
+
+<style>
+    .contact-section {
+        padding: 6rem 2rem;
+        background: linear-gradient(
+            180deg,
+            transparent 0%,
+            rgba(26, 31, 58, 0.5) 100%
+        );
+        position: relative;
+    }
+
+    .contact-container {
+        max-width: 1200px;
+        margin: 0 auto;
+    }
+
+    .contact-content {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 4rem;
+        align-items: start;
+    }
+
+    .contact-title {
+        font-size: clamp(2rem, 4vw, 3rem);
+        margin-bottom: 1.5rem;
+        line-height: 1.2;
+    }
+
+    .contact-description {
+        font-size: 1.125rem;
+        color: var(--color-gray-300);
+        line-height: 1.8;
+        margin-bottom: 2.5rem;
+    }
+
+    .contact-benefits {
+        display: flex;
+        flex-direction: column;
+        gap: 1.25rem;
+    }
+
+    .benefit {
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+        color: var(--color-gray-200);
+        font-size: 1.05rem;
+    }
+
+    .benefit svg {
+        color: var(--color-cyan);
+        flex-shrink: 0;
+    }
+
+    .contact-form {
+        background: rgba(26, 31, 58, 0.6);
+        border: 1px solid rgba(0, 217, 255, 0.2);
+        border-radius: 24px;
+        padding: 3rem;
+        backdrop-filter: blur(10px);
+    }
+
+    .form-group {
+        margin-bottom: 1.5rem;
+    }
+
+    .form-group label {
+        display: block;
+        font-weight: 600;
+        color: var(--color-gray-200);
+        margin-bottom: 0.5rem;
+        font-size: 0.95rem;
+    }
+
+    .form-group input,
+    .form-group textarea {
+        width: 100%;
+        background: rgba(10, 14, 39, 0.5);
+        border: 1px solid rgba(0, 217, 255, 0.2);
+        border-radius: 12px;
+        padding: 1rem;
+        color: var(--color-gray-100);
+        font-family: var(--font-body);
+        font-size: 1rem;
+        transition: var(--transition-smooth);
+    }
+
+    .form-group input:focus,
+    .form-group textarea:focus {
+        outline: none;
+        border-color: var(--color-cyan);
+        box-shadow: 0 0 0 3px var(--color-cyan-glow);
+    }
+
+    .form-group input::placeholder,
+    .form-group textarea::placeholder {
+        color: var(--color-gray-700);
+    }
+
+    .form-group textarea {
+        resize: vertical;
+        min-height: 120px;
+    }
+
+    .submit-button {
+        width: 100%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0.75rem;
+        background: linear-gradient(135deg, var(--color-amber), #ff8c5a);
+        color: white;
+        padding: 1.25rem 2rem;
+        border-radius: 12px;
+        font-weight: 600;
+        font-size: 1.05rem;
+        border: none;
+        cursor: pointer;
+        transition: var(--transition-smooth);
+        margin-top: 1rem;
+    }
+
+    .submit-button:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 15px 35px var(--color-amber-glow);
+    }
+
+    .submit-button:active {
+        transform: translateY(-1px);
+    }
+
+    @media (max-width: 1024px) {
+        .contact-content {
+            grid-template-columns: 1fr;
+            gap: 3rem;
+        }
+    }
+
+    @media (max-width: 640px) {
+        .contact-section {
+            padding: 4rem 1.5rem;
+        }
+
+        .contact-form {
+            padding: 2rem;
+        }
+    }
+</style>
+
+<script>
+    document.querySelector(".contact-form")?.addEventListener("submit", (e) => {
+        e.preventDefault();
+
+        // Get form data
+        const formData = new FormData(e.target as HTMLFormElement);
+        const data = Object.fromEntries(formData.entries());
+
+        // Here you would typically send the data to your backend
+        console.log("Form submitted:", data);
+
+        // Show success message
+        alert(
+            "Thank you! I'll get back to you within 24 hours to schedule your free consultation.",
+        );
+
+        // Reset form
+        (e.target as HTMLFormElement).reset();
+    });
+</script>

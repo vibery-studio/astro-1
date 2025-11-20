@@ -1,0 +1,229 @@
+---
+const steps = [
+    {
+        number: "01",
+        title: "Discovery & Audit",
+        description:
+            "I analyze your current workflows, identify bottlenecks, and uncover automation opportunities with the highest ROI potential.",
+        duration: "1-2 weeks",
+    },
+    {
+        number: "02",
+        title: "Strategy & Design",
+        description:
+            "Together, we design a custom automation roadmap aligned with your business goals, prioritizing quick wins and long-term transformation.",
+        duration: "1 week",
+    },
+    {
+        number: "03",
+        title: "Build & Integrate",
+        description:
+            "I develop and deploy intelligent automation solutions, integrating seamlessly with your existing systems and workflows.",
+        duration: "2-6 weeks",
+    },
+    {
+        number: "04",
+        title: "Test & Optimize",
+        description:
+            "Rigorous testing ensures reliability. I fine-tune performance and train your team for smooth adoption.",
+        duration: "1-2 weeks",
+    },
+    {
+        number: "05",
+        title: "Scale & Support",
+        description:
+            "Post-launch, I monitor performance, provide ongoing optimization, and help you scale automation across your organization.",
+        duration: "Ongoing",
+    },
+];
+---
+
+<section id="process" class="process-section">
+    <div class="process-container">
+        <div class="section-header fade-in">
+            <span class="section-badge">The Process</span>
+            <h2 class="section-title">From Insight to Impact in 5 Steps</h2>
+            <p class="section-description">
+                A proven methodology that delivers measurable results, fast.
+            </p>
+        </div>
+
+        <div class="process-timeline">
+            {
+                steps.map((step, index) => (
+                    <div
+                        class="process-step fade-in"
+                        style={`animation-delay: ${index * 0.15}s`}
+                    >
+                        <div class="step-connector" />
+                        <div class="step-number">{step.number}</div>
+                        <div class="step-content">
+                            <div class="step-header">
+                                <h3 class="step-title">{step.title}</h3>
+                                <span class="step-duration">
+                                    {step.duration}
+                                </span>
+                            </div>
+                            <p class="step-description">{step.description}</p>
+                        </div>
+                    </div>
+                ))
+            }
+        </div>
+    </div>
+</section>
+
+<style>
+    .process-section {
+        padding: 6rem 2rem;
+        background: linear-gradient(
+            180deg,
+            transparent 0%,
+            rgba(26, 31, 58, 0.3) 50%,
+            transparent 100%
+        );
+        position: relative;
+    }
+
+    .process-container {
+        max-width: 1000px;
+        margin: 0 auto;
+    }
+
+    .process-timeline {
+        position: relative;
+        margin-top: 4rem;
+    }
+
+    .process-step {
+        position: relative;
+        display: grid;
+        grid-template-columns: 100px 1fr;
+        gap: 2rem;
+        margin-bottom: 3rem;
+        align-items: start;
+    }
+
+    .process-step:last-child {
+        margin-bottom: 0;
+    }
+
+    .process-step:last-child .step-connector {
+        display: none;
+    }
+
+    .step-connector {
+        position: absolute;
+        left: 50px;
+        top: 100px;
+        width: 2px;
+        height: calc(100% + 3rem);
+        background: linear-gradient(
+            180deg,
+            var(--color-cyan) 0%,
+            rgba(0, 217, 255, 0.2) 100%
+        );
+    }
+
+    .step-number {
+        width: 100px;
+        height: 100px;
+        background: linear-gradient(
+            135deg,
+            var(--color-cyan),
+            var(--color-amber)
+        );
+        border-radius: 20px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-family: var(--font-heading);
+        font-size: 2rem;
+        font-weight: 700;
+        color: white;
+        position: relative;
+        z-index: 2;
+        box-shadow: 0 10px 30px var(--color-cyan-glow);
+        transition: var(--transition-smooth);
+    }
+
+    .process-step:hover .step-number {
+        transform: scale(1.1) rotate(5deg);
+        box-shadow: 0 15px 40px var(--color-cyan-glow);
+    }
+
+    .step-content {
+        background: rgba(26, 31, 58, 0.6);
+        border: 1px solid rgba(0, 217, 255, 0.2);
+        border-radius: 16px;
+        padding: 2rem;
+        transition: var(--transition-smooth);
+    }
+
+    .step-content:hover {
+        background: rgba(26, 31, 58, 0.9);
+        border-color: var(--color-cyan);
+        transform: translateX(10px);
+    }
+
+    .step-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 1rem;
+        flex-wrap: wrap;
+        gap: 1rem;
+    }
+
+    .step-title {
+        font-size: 1.75rem;
+        color: var(--color-gray-100);
+    }
+
+    .step-duration {
+        background: rgba(0, 217, 255, 0.1);
+        border: 1px solid rgba(0, 217, 255, 0.3);
+        color: var(--color-cyan);
+        padding: 0.5rem 1rem;
+        border-radius: 50px;
+        font-size: 0.875rem;
+        font-weight: 600;
+    }
+
+    .step-description {
+        color: var(--color-gray-300);
+        line-height: 1.7;
+        font-size: 1.05rem;
+    }
+
+    @media (max-width: 768px) {
+        .process-section {
+            padding: 4rem 1.5rem;
+        }
+
+        .process-step {
+            grid-template-columns: 70px 1fr;
+            gap: 1.5rem;
+        }
+
+        .step-number {
+            width: 70px;
+            height: 70px;
+            font-size: 1.5rem;
+            border-radius: 14px;
+        }
+
+        .step-connector {
+            left: 35px;
+            top: 70px;
+        }
+
+        .step-content {
+            padding: 1.5rem;
+        }
+
+        .step-title {
+            font-size: 1.35rem;
+        }
+    }
+</style>

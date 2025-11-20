@@ -1,0 +1,285 @@
+---
+const results = [
+    {
+        company: "TechFlow Solutions",
+        industry: "SaaS",
+        challenge: "Manual customer onboarding taking 3-5 days per client",
+        solution:
+            "Automated onboarding workflow with AI-powered document processing",
+        metrics: [
+            { label: "Time Saved", value: "92%", icon: "⏱️" },
+            { label: "Cost Reduction", value: "$180K/year", icon: "💰" },
+            { label: "Customer Satisfaction", value: "+45%", icon: "⭐" },
+        ],
+        quote: "The automation system transformed our operations. What used to take days now happens in hours, and our team can focus on high-value customer relationships.",
+        author: "Sarah Chen, COO",
+    },
+    {
+        company: "DataStream Analytics",
+        industry: "Data Services",
+        challenge: "Spending 40+ hours weekly on manual report generation",
+        solution:
+            "Intelligent reporting system with automated data aggregation and insights",
+        metrics: [
+            { label: "Time Saved", value: "85%", icon: "⏱️" },
+            { label: "Reports Generated", value: "500+/month", icon: "📊" },
+            { label: "Error Rate", value: "-99%", icon: "✓" },
+        ],
+        quote: "We went from drowning in spreadsheets to having real-time insights at our fingertips. The ROI was evident within the first month.",
+        author: "Michael Torres, Head of Analytics",
+    },
+];
+---
+
+<section id="results" class="results-section">
+    <div class="results-container">
+        <div class="section-header fade-in">
+            <span class="section-badge">Proven Results</span>
+            <h2 class="section-title">Real Impact, Real Numbers</h2>
+            <p class="section-description">
+                See how businesses like yours achieved breakthrough efficiency
+                with intelligent automation.
+            </p>
+        </div>
+
+        <div class="results-grid">
+            {
+                results.map((result, index) => (
+                    <div
+                        class="result-card fade-in"
+                        style={`animation-delay: ${index * 0.2}s`}
+                    >
+                        <div class="result-header">
+                            <div>
+                                <h3 class="result-company">{result.company}</h3>
+                                <span class="result-industry">
+                                    {result.industry}
+                                </span>
+                            </div>
+                        </div>
+
+                        <div class="result-challenge">
+                            <div class="challenge-label">Challenge</div>
+                            <p>{result.challenge}</p>
+                        </div>
+
+                        <div class="result-solution">
+                            <div class="solution-label">Solution</div>
+                            <p>{result.solution}</p>
+                        </div>
+
+                        <div class="result-metrics">
+                            {result.metrics.map((metric) => (
+                                <div class="metric">
+                                    <span class="metric-icon">
+                                        {metric.icon}
+                                    </span>
+                                    <div class="metric-content">
+                                        <div class="metric-value">
+                                            {metric.value}
+                                        </div>
+                                        <div class="metric-label">
+                                            {metric.label}
+                                        </div>
+                                    </div>
+                                </div>
+                            ))}
+                        </div>
+
+                        <blockquote class="result-quote">
+                            <p>"{result.quote}"</p>
+                            <cite>— {result.author}</cite>
+                        </blockquote>
+                    </div>
+                ))
+            }
+        </div>
+    </div>
+</section>
+
+<style>
+    .results-section {
+        padding: 6rem 2rem;
+        position: relative;
+    }
+
+    .results-container {
+        max-width: 1400px;
+        margin: 0 auto;
+    }
+
+    .results-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(500px, 1fr));
+        gap: 3rem;
+        margin-top: 4rem;
+    }
+
+    .result-card {
+        background: rgba(26, 31, 58, 0.6);
+        border: 1px solid rgba(0, 217, 255, 0.2);
+        border-radius: 24px;
+        padding: 3rem;
+        transition: var(--transition-smooth);
+        position: relative;
+        overflow: hidden;
+    }
+
+    .result-card::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: 4px;
+        background: linear-gradient(
+            90deg,
+            var(--color-cyan),
+            var(--color-amber)
+        );
+        transform: scaleX(0);
+        transform-origin: left;
+        transition: transform 0.5s ease;
+    }
+
+    .result-card:hover::before {
+        transform: scaleX(1);
+    }
+
+    .result-card:hover {
+        border-color: var(--color-cyan);
+        transform: translateY(-5px);
+        box-shadow: 0 20px 50px rgba(0, 217, 255, 0.2);
+    }
+
+    .result-header {
+        margin-bottom: 2rem;
+        padding-bottom: 1.5rem;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .result-company {
+        font-size: 1.75rem;
+        color: var(--color-gray-100);
+        margin-bottom: 0.5rem;
+    }
+
+    .result-industry {
+        display: inline-block;
+        background: rgba(255, 107, 53, 0.1);
+        border: 1px solid rgba(255, 107, 53, 0.3);
+        color: var(--color-amber);
+        padding: 0.25rem 0.75rem;
+        border-radius: 50px;
+        font-size: 0.875rem;
+        font-weight: 600;
+    }
+
+    .result-challenge,
+    .result-solution {
+        margin-bottom: 1.5rem;
+    }
+
+    .challenge-label,
+    .solution-label {
+        font-family: var(--font-heading);
+        font-size: 0.875rem;
+        font-weight: 600;
+        color: var(--color-cyan);
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+        margin-bottom: 0.5rem;
+    }
+
+    .result-challenge p,
+    .result-solution p {
+        color: var(--color-gray-300);
+        line-height: 1.7;
+    }
+
+    .result-metrics {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 1.5rem;
+        margin: 2rem 0;
+        padding: 2rem;
+        background: rgba(10, 14, 39, 0.5);
+        border-radius: 16px;
+        border: 1px solid rgba(0, 217, 255, 0.1);
+    }
+
+    .metric {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+        gap: 0.75rem;
+    }
+
+    .metric-icon {
+        font-size: 2rem;
+        width: 60px;
+        height: 60px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: rgba(0, 217, 255, 0.1);
+        border-radius: 12px;
+    }
+
+    .metric-value {
+        font-family: var(--font-heading);
+        font-size: 1.75rem;
+        font-weight: 700;
+        color: var(--color-cyan);
+    }
+
+    .metric-label {
+        font-size: 0.875rem;
+        color: var(--color-gray-300);
+    }
+
+    .result-quote {
+        margin-top: 2rem;
+        padding: 1.5rem;
+        background: rgba(0, 217, 255, 0.05);
+        border-left: 3px solid var(--color-cyan);
+        border-radius: 8px;
+    }
+
+    .result-quote p {
+        color: var(--color-gray-200);
+        font-style: italic;
+        line-height: 1.7;
+        margin-bottom: 1rem;
+    }
+
+    .result-quote cite {
+        color: var(--color-cyan);
+        font-style: normal;
+        font-weight: 600;
+        font-size: 0.95rem;
+    }
+
+    @media (max-width: 1024px) {
+        .results-grid {
+            grid-template-columns: 1fr;
+        }
+    }
+
+    @media (max-width: 640px) {
+        .results-section {
+            padding: 4rem 1.5rem;
+        }
+
+        .result-card {
+            padding: 2rem;
+        }
+
+        .result-metrics {
+            grid-template-columns: 1fr;
+            gap: 1rem;
+            padding: 1.5rem;
+        }
+    }
+</style>

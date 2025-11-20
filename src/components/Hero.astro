@@ -1,0 +1,430 @@
+---
+
+---
+
+<section class="hero-section">
+    <div class="hero-content">
+        <div class="hero-text">
+            <div class="badge fade-in">
+                <span class="badge-dot"></span>
+                <span>AI-Powered Business Transformation</span>
+            </div>
+
+            <h1 class="hero-title fade-in">
+                Automate What Matters.<br />
+                <span class="gradient-text">Scale What Works.</span>
+            </h1>
+
+            <p class="hero-description fade-in">
+                I help ambitious companies eliminate repetitive tasks, optimize
+                workflows, and unlock exponential growth through intelligent
+                automation strategies.
+            </p>
+
+            <div class="hero-cta fade-in">
+                <a href="#contact" class="primary-button">
+                    Start Your Automation Journey
+                    <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+                        <path
+                            d="M4 10h12m0 0l-4-4m4 4l-4 4"
+                            stroke="currentColor"
+                            stroke-width="2"
+                            stroke-linecap="round"></path>
+                    </svg>
+                </a>
+                <a href="#process" class="secondary-button">See How It Works</a>
+            </div>
+
+            <div class="hero-stats fade-in">
+                <div class="stat">
+                    <div class="stat-number">87%</div>
+                    <div class="stat-label">Time Saved</div>
+                </div>
+                <div class="stat">
+                    <div class="stat-number">$2.4M</div>
+                    <div class="stat-label">Cost Reduced</div>
+                </div>
+                <div class="stat">
+                    <div class="stat-number">150+</div>
+                    <div class="stat-label">Workflows Automated</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="hero-visual fade-in">
+            <div class="floating-card card-1">
+                <div class="card-icon">⚡</div>
+                <div class="card-text">
+                    <div class="card-title">Instant Processing</div>
+                    <div class="card-value">2.3s avg</div>
+                </div>
+            </div>
+
+            <div class="floating-card card-2">
+                <div class="card-icon">🎯</div>
+                <div class="card-text">
+                    <div class="card-title">Accuracy Rate</div>
+                    <div class="card-value">99.7%</div>
+                </div>
+            </div>
+
+            <div class="floating-card card-3">
+                <div class="card-icon">🚀</div>
+                <div class="card-text">
+                    <div class="card-title">Productivity Boost</div>
+                    <div class="card-value">+340%</div>
+                </div>
+            </div>
+
+            <div class="visual-core">
+                <div class="core-ring ring-1"></div>
+                <div class="core-ring ring-2"></div>
+                <div class="core-ring ring-3"></div>
+                <div class="core-center">
+                    <span class="core-text">AI</span>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<style>
+    .hero-section {
+        min-height: 100vh;
+        display: flex;
+        align-items: center;
+        padding: 8rem 2rem 4rem;
+        position: relative;
+        overflow: hidden;
+    }
+
+    .hero-content {
+        max-width: 1400px;
+        margin: 0 auto;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 4rem;
+        align-items: center;
+    }
+
+    .badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+        background: rgba(0, 217, 255, 0.1);
+        border: 1px solid rgba(0, 217, 255, 0.3);
+        padding: 0.5rem 1rem;
+        border-radius: 50px;
+        font-size: 0.875rem;
+        color: var(--color-cyan);
+        margin-bottom: 2rem;
+        font-weight: 500;
+    }
+
+    .badge-dot {
+        width: 8px;
+        height: 8px;
+        background: var(--color-cyan);
+        border-radius: 50%;
+        animation: pulse 2s ease-in-out infinite;
+    }
+
+    .hero-title {
+        font-size: clamp(2.5rem, 5vw, 4.5rem);
+        font-weight: 700;
+        margin-bottom: 1.5rem;
+        line-height: 1.1;
+    }
+
+    .gradient-text {
+        background: linear-gradient(
+            135deg,
+            var(--color-cyan),
+            var(--color-amber)
+        );
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+    }
+
+    .hero-description {
+        font-size: 1.25rem;
+        color: var(--color-gray-300);
+        margin-bottom: 2.5rem;
+        line-height: 1.8;
+        max-width: 600px;
+    }
+
+    .hero-cta {
+        display: flex;
+        gap: 1rem;
+        flex-wrap: wrap;
+        margin-bottom: 3rem;
+    }
+
+    .primary-button {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+        background: linear-gradient(135deg, var(--color-amber), #ff8c5a);
+        color: white;
+        padding: 1rem 2rem;
+        border-radius: 12px;
+        font-weight: 600;
+        font-size: 1rem;
+        text-decoration: none;
+        transition: var(--transition-smooth);
+        border: none;
+        cursor: pointer;
+    }
+
+    .primary-button:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 15px 35px var(--color-amber-glow);
+    }
+
+    .secondary-button {
+        display: inline-flex;
+        align-items: center;
+        background: transparent;
+        color: var(--color-cyan);
+        padding: 1rem 2rem;
+        border-radius: 12px;
+        font-weight: 600;
+        font-size: 1rem;
+        text-decoration: none;
+        border: 2px solid var(--color-cyan);
+        transition: var(--transition-smooth);
+    }
+
+    .secondary-button:hover {
+        background: rgba(0, 217, 255, 0.1);
+        transform: translateY(-3px);
+    }
+
+    .hero-stats {
+        display: flex;
+        gap: 3rem;
+        padding-top: 2rem;
+        border-top: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .stat {
+        display: flex;
+        flex-direction: column;
+        gap: 0.25rem;
+    }
+
+    .stat-number {
+        font-family: var(--font-heading);
+        font-size: 2rem;
+        font-weight: 700;
+        color: var(--color-cyan);
+    }
+
+    .stat-label {
+        font-size: 0.875rem;
+        color: var(--color-gray-300);
+    }
+
+    /* Hero Visual */
+    .hero-visual {
+        position: relative;
+        height: 600px;
+    }
+
+    .floating-card {
+        position: absolute;
+        background: rgba(26, 31, 58, 0.8);
+        backdrop-filter: blur(10px);
+        border: 1px solid rgba(0, 217, 255, 0.2);
+        border-radius: 16px;
+        padding: 1.5rem;
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+        transition: var(--transition-smooth);
+        animation: float 6s ease-in-out infinite;
+    }
+
+    .floating-card:hover {
+        transform: translateY(-10px) scale(1.05);
+        border-color: var(--color-cyan);
+        box-shadow: 0 20px 40px var(--color-cyan-glow);
+    }
+
+    .card-1 {
+        top: 10%;
+        left: 0;
+        animation-delay: 0s;
+    }
+
+    .card-2 {
+        top: 45%;
+        right: 10%;
+        animation-delay: 2s;
+    }
+
+    .card-3 {
+        bottom: 15%;
+        left: 5%;
+        animation-delay: 4s;
+    }
+
+    @keyframes float {
+        0%,
+        100% {
+            transform: translateY(0);
+        }
+        50% {
+            transform: translateY(-20px);
+        }
+    }
+
+    .card-icon {
+        font-size: 2rem;
+        width: 60px;
+        height: 60px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: rgba(0, 217, 255, 0.1);
+        border-radius: 12px;
+    }
+
+    .card-text {
+        display: flex;
+        flex-direction: column;
+        gap: 0.25rem;
+    }
+
+    .card-title {
+        font-size: 0.875rem;
+        color: var(--color-gray-300);
+    }
+
+    .card-value {
+        font-family: var(--font-heading);
+        font-size: 1.5rem;
+        font-weight: 700;
+        color: var(--color-cyan);
+    }
+
+    .visual-core {
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+    }
+
+    .core-ring {
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        border: 2px solid var(--color-cyan);
+        border-radius: 50%;
+        opacity: 0.3;
+    }
+
+    .ring-1 {
+        width: 200px;
+        height: 200px;
+        animation: rotate 20s linear infinite;
+    }
+
+    .ring-2 {
+        width: 280px;
+        height: 280px;
+        animation: rotate 15s linear infinite reverse;
+        border-color: var(--color-amber);
+    }
+
+    .ring-3 {
+        width: 360px;
+        height: 360px;
+        animation: rotate 25s linear infinite;
+    }
+
+    @keyframes rotate {
+        from {
+            transform: translate(-50%, -50%) rotate(0deg);
+        }
+        to {
+            transform: translate(-50%, -50%) rotate(360deg);
+        }
+    }
+
+    .core-center {
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        width: 120px;
+        height: 120px;
+        background: linear-gradient(
+            135deg,
+            var(--color-cyan),
+            var(--color-amber)
+        );
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        box-shadow: 0 0 60px var(--color-cyan-glow);
+        animation: pulse 3s ease-in-out infinite;
+    }
+
+    .core-text {
+        font-family: var(--font-heading);
+        font-size: 2.5rem;
+        font-weight: 700;
+        color: white;
+    }
+
+    @media (max-width: 1024px) {
+        .hero-content {
+            grid-template-columns: 1fr;
+            gap: 3rem;
+        }
+
+        .hero-visual {
+            height: 400px;
+        }
+
+        .hero-stats {
+            gap: 2rem;
+        }
+    }
+
+    @media (max-width: 640px) {
+        .hero-section {
+            padding: 6rem 1.5rem 3rem;
+        }
+
+        .hero-cta {
+            flex-direction: column;
+        }
+
+        .primary-button,
+        .secondary-button {
+            width: 100%;
+            justify-content: center;
+        }
+
+        .hero-stats {
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+
+        .floating-card {
+            padding: 1rem;
+        }
+
+        .card-icon {
+            width: 50px;
+            height: 50px;
+            font-size: 1.5rem;
+        }
+    }
+</style>

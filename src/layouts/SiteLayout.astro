@@ -1,0 +1,184 @@
+---
+interface Props {
+    title: string;
+    description?: string;
+}
+
+const {
+    title,
+    description = "Transform your business with intelligent automation solutions",
+} = Astro.props;
+---
+
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>{title}</title>
+        <meta name="description" content={description} />
+
+        <!-- Fonts -->
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+        <link
+            href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@300;400;500;600&display=swap"
+            rel="stylesheet"
+        />
+
+        <style is:global>
+            :root {
+                --color-navy-deep: #0a0e27;
+                --color-navy-mid: #1a1f3a;
+                --color-navy-light: #2a2f4a;
+                --color-cyan: #00d9ff;
+                --color-cyan-glow: rgba(0, 217, 255, 0.3);
+                --color-amber: #ff6b35;
+                --color-amber-glow: rgba(255, 107, 53, 0.3);
+                --color-gray-100: #f8f9fa;
+                --color-gray-200: #e9ecef;
+                --color-gray-300: #dee2e6;
+                --color-gray-700: #495057;
+
+                --font-heading: "Space Grotesk", sans-serif;
+                --font-body: "Inter", sans-serif;
+
+                --spacing-xs: 0.5rem;
+                --spacing-sm: 1rem;
+                --spacing-md: 2rem;
+                --spacing-lg: 4rem;
+                --spacing-xl: 6rem;
+
+                --transition-smooth: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+                --transition-bounce: all 0.5s
+                    cubic-bezier(0.68, -0.55, 0.265, 1.55);
+            }
+
+            * {
+                margin: 0;
+                padding: 0;
+                box-sizing: border-box;
+            }
+
+            html {
+                scroll-behavior: smooth;
+            }
+
+            body {
+                font-family: var(--font-body);
+                background: var(--color-navy-deep);
+                color: var(--color-gray-100);
+                line-height: 1.6;
+                overflow-x: hidden;
+            }
+
+            h1,
+            h2,
+            h3,
+            h4,
+            h5,
+            h6 {
+                font-family: var(--font-heading);
+                font-weight: 600;
+                line-height: 1.2;
+            }
+
+            /* Animated Grid Background */
+            .grid-background {
+                position: fixed;
+                top: 0;
+                left: 0;
+                width: 100%;
+                height: 100%;
+                z-index: -1;
+                opacity: 0.15;
+                background-image: linear-gradient(
+                        var(--color-cyan) 1px,
+                        transparent 1px
+                    ),
+                    linear-gradient(
+                        90deg,
+                        var(--color-cyan) 1px,
+                        transparent 1px
+                    );
+                background-size: 50px 50px;
+                animation: gridMove 20s linear infinite;
+            }
+
+            @keyframes gridMove {
+                0% {
+                    transform: translate(0, 0);
+                }
+                100% {
+                    transform: translate(50px, 50px);
+                }
+            }
+
+            /* Glow effect utility */
+            .glow-cyan {
+                box-shadow: 0 0 20px var(--color-cyan-glow);
+            }
+
+            .glow-amber {
+                box-shadow: 0 0 20px var(--color-amber-glow);
+            }
+
+            /* Scroll animations */
+            .fade-in {
+                opacity: 0;
+                transform: translateY(30px);
+                transition:
+                    opacity 0.6s ease-out,
+                    transform 0.6s ease-out;
+            }
+
+            .fade-in.visible {
+                opacity: 1;
+                transform: translateY(0);
+            }
+
+            /* Custom scrollbar */
+            ::-webkit-scrollbar {
+                width: 10px;
+            }
+
+            ::-webkit-scrollbar-track {
+                background: var(--color-navy-mid);
+            }
+
+            ::-webkit-scrollbar-thumb {
+                background: var(--color-cyan);
+                border-radius: 5px;
+            }
+
+            ::-webkit-scrollbar-thumb:hover {
+                background: var(--color-amber);
+            }
+        </style>
+    </head>
+    <body>
+        <div class="grid-background"></div>
+        <slot />
+
+        <script>
+            // Intersection Observer for scroll animations
+            const observerOptions = {
+                threshold: 0.1,
+                rootMargin: "0px 0px -50px 0px",
+            };
+
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach((entry) => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add("visible");
+                    }
+                });
+            }, observerOptions);
+
+            document.addEventListener("DOMContentLoaded", () => {
+                const fadeElements = document.querySelectorAll(".fade-in");
+                fadeElements.forEach((el) => observer.observe(el));
+            });
+        </script>
+    </body>
+</html>

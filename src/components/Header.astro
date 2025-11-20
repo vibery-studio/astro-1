@@ -1,0 +1,169 @@
+---
+
+---
+
+<header class="site-header">
+    <nav class="nav-container">
+        <div class="logo">
+            <span class="logo-text">AI<span class="accent">Automate</span></span
+            >
+            <div class="logo-pulse"></div>
+        </div>
+
+        <ul class="nav-links">
+            <li><a href="#services">Services</a></li>
+            <li><a href="#process">Process</a></li>
+            <li><a href="#results">Results</a></li>
+            <li><a href="#contact" class="cta-button">Get Started</a></li>
+        </ul>
+
+        <button class="mobile-menu-toggle" aria-label="Toggle menu">
+            <span></span>
+            <span></span>
+            <span></span>
+        </button>
+    </nav>
+</header>
+
+<style>
+    .site-header {
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        z-index: 1000;
+        background: rgba(10, 14, 39, 0.8);
+        backdrop-filter: blur(10px);
+        border-bottom: 1px solid rgba(0, 217, 255, 0.1);
+    }
+
+    .nav-container {
+        max-width: 1400px;
+        margin: 0 auto;
+        padding: 1.5rem 2rem;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    }
+
+    .logo {
+        position: relative;
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+    }
+
+    .logo-text {
+        font-family: var(--font-heading);
+        font-size: 1.5rem;
+        font-weight: 700;
+        color: var(--color-gray-100);
+        letter-spacing: -0.02em;
+    }
+
+    .logo-text .accent {
+        color: var(--color-cyan);
+    }
+
+    .logo-pulse {
+        width: 8px;
+        height: 8px;
+        background: var(--color-cyan);
+        border-radius: 50%;
+        animation: pulse 2s ease-in-out infinite;
+    }
+
+    @keyframes pulse {
+        0%,
+        100% {
+            transform: scale(1);
+            opacity: 1;
+        }
+        50% {
+            transform: scale(1.5);
+            opacity: 0.5;
+        }
+    }
+
+    .nav-links {
+        display: flex;
+        list-style: none;
+        gap: 2.5rem;
+        align-items: center;
+    }
+
+    .nav-links a {
+        color: var(--color-gray-200);
+        text-decoration: none;
+        font-weight: 500;
+        font-size: 0.95rem;
+        transition: var(--transition-smooth);
+        position: relative;
+    }
+
+    .nav-links a:not(.cta-button)::after {
+        content: "";
+        position: absolute;
+        bottom: -5px;
+        left: 0;
+        width: 0;
+        height: 2px;
+        background: var(--color-cyan);
+        transition: width 0.3s ease;
+    }
+
+    .nav-links a:not(.cta-button):hover::after {
+        width: 100%;
+    }
+
+    .nav-links a:not(.cta-button):hover {
+        color: var(--color-cyan);
+    }
+
+    .cta-button {
+        background: linear-gradient(135deg, var(--color-amber), #ff8c5a);
+        color: white !important;
+        padding: 0.75rem 1.5rem;
+        border-radius: 8px;
+        font-weight: 600;
+        transition: var(--transition-smooth);
+        border: none;
+        cursor: pointer;
+    }
+
+    .cta-button::after {
+        display: none;
+    }
+
+    .cta-button:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 10px 25px var(--color-amber-glow);
+    }
+
+    .mobile-menu-toggle {
+        display: none;
+        flex-direction: column;
+        gap: 5px;
+        background: transparent;
+        border: none;
+        cursor: pointer;
+        padding: 0.5rem;
+    }
+
+    .mobile-menu-toggle span {
+        width: 25px;
+        height: 2px;
+        background: var(--color-cyan);
+        transition: var(--transition-smooth);
+    }
+
+    @media (max-width: 768px) {
+        .nav-links {
+            display: none;
+        }
+
+        .mobile-menu-toggle {
+            display: flex;
+        }
+    }
+</style>
